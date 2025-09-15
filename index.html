@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Professional Price Comparison Dashboard</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+            :root {
+                --primary-black: #000000;
+                --secondary-black: #1a1a1a;
+                --tertiary-black: #2d2d2d;
+                --primary-white: #ffffff;
+                --secondary-white: #f8f9fa;
+                --tertiary-white: #e9ecef;
+                --border-light: #e0e0e0;
+                --border-medium: #cccccc;
+                --text-primary: #000000;
+                --text-secondary: #666666;
+                --text-muted: #999999;
+                --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+                --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.15);
+                --shadow-heavy: 0 8px 32px rgba(0, 0, 0, 0.2);
+                --radius: 8px;
+                --radius-lg: 12px;
+                --transition: all 0.2s ease;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family:
+                    "Inter",
+                    system-ui,
+                    -apple-system,
+                    sans-serif;
+                background: #ffffff;
+                min-height: 100vh;
+                line-height: 1.6;
+                color: var(--text-primary);
+                font-size: 14px;
+            }
+
+            /* Header Section */
+            .header {
+                background: var(--primary-white);
+                border-bottom: 1px solid var(--border-light);
+                padding: 1.5rem 0;
+                /*box-shadow: var(--shadow-light);*/
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+
+            .header-content {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 2rem;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: var(--primary-black);
+                letter-spacing: -0.02em;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 2rem;
+                list-style: none;
+            }
+
+            .nav-links a {
+                color: var(--text-secondary);
+                text-decoration: none;
+                font-weight: 500;
+                transition: var(--transition);
+                padding: 0.5rem 0;
+                border-bottom: 2px solid transparent;
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: var(--primary-black);
+                border-bottom-color: var(--primary-black);
+            }
+
+            /* Main Container */
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 2rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+                font-weight: 700;
+                color: var(--primary-black);
+                margin-bottom: 0.5rem;
+                letter-spacing: -0.02em;
+            }
+
+            .page-subtitle {
+                color: var(--text-secondary);
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            /* Search Section */
+            .search-section {
+                background: var(--primary-white);
+                /*border: 1px solid var(--border-light);*/
+                border-radius: var(--radius-lg);
+                padding: 2rem;
+                margin-bottom: 2rem;
+                /*box-shadow: var(--shadow-light);*/
+            }
+
+            .search-header {
+                display: flex;
+                align-items: center;
+                justify-content: between;
+                margin-bottom: 1.5rem;
+                padding-bottom: 1rem;
+                border-bottom: 1px solid var(--border-light);
+            }
+
+            .search-title {
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: var(--primary-black);
+            }
+
+            .search-form {
+                display: grid;
+                grid-template-columns: 1fr 1fr auto;
+                gap: 1.5rem;
+                align-items: end;
+            }
+
+            .form-group {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .form-label {
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: var(--text-primary);
+                margin-bottom: 0.5rem;
+                letter-spacing: 0.01em;
+            }
+
+            .form-input {
+                width: 100%;
+                padding: 0.875rem 1rem;
+                font-size: 0.875rem;
+                font-family: inherit;
+                background: var(--primary-white);
+                border: 1px solid var(--border-medium);
+                border-radius: var(--radius);
+                color: var(--text-primary);
+                transition: var(--transition);
+                outline: none;
+            }
+
+            .form-input::placeholder {
+                color: var(--text-muted);
+            }
+
+            .form-input:focus {
+                border-color: var(--primary-black);
+                box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+            }
+
+            .search-button {
+                padding: 0.875rem 2rem;
+                font-size: 0.875rem;
+                font-weight: 600;
+                font-family: inherit;
+                background: var(--primary-black);
+                border: 1px solid var(--primary-black);
+                border-radius: var(--radius);
+                color: var(--primary-white);
+                cursor: pointer;
+                transition: var(--transition);
+                white-space: nowrap;
+            }
+
+            .search-button:hover {
+                background: var(--secondary-black);
+                border-color: var(--secondary-black);
+                box-shadow: var(--shadow-medium);
+            }
+
+            .search-button:active {
+                transform: translateY(1px);
+            }
+
+            /* Results Section */
+            .results-section {
+                background: var(--primary-white);
+                /*border: 1px solid var(--border-light);*/
+                border-radius: var(--radius-lg);
+                /*box-shadow: var(--shadow-light);*/
+                overflow: hidden;
+            }
+
+            .results-header {
+                padding: 1.5rem 2rem;
+                /*border-bottom: 1px solid var(--border-light);*/
+                background: var(--secondary-white);
+            }
+
+            .results-title {
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: var(--primary-black);
+                margin-bottom: 0.25rem;
+            }
+
+            .results-count {
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+            }
+
+            .results-content {
+                padding: 2rem;
+                min-height: 300px;
+            }
+
+            .loading {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+                min-height: 200px;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .loading-spinner {
+                width: 24px;
+                height: 24px;
+                border: 2px solid var(--border-light);
+                border-top: 2px solid var(--primary-black);
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+            }
+
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .comparison-grid {
+                display: grid;
+                gap: 1.5rem;
+            }
+
+            .comparison-item {
+                border: 1px solid var(--border-light);
+                border-radius: var(--radius);
+                overflow: hidden;
+                transition: var(--transition);
+            }
+
+            .comparison-item:hover {
+                box-shadow: var(--shadow-medium);
+                border-color: var(--border-medium);
+            }
+
+            .comparison-header {
+                padding: 1rem 1.5rem;
+                background: var(--secondary-white);
+                border-bottom: 1px solid var(--border-light);
+            }
+
+            .comparison-title {
+                font-size: 1rem;
+                font-weight: 600;
+                color: var(--primary-black);
+            }
+
+            .product-comparison {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .product-card {
+                padding: 1.5rem;
+                text-align: center;
+                position: relative;
+            }
+
+            .product-card:first-child {
+                border-right: 1px solid var(--border-light);
+            }
+
+            .platform-badge {
+                display: inline-block;
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: var(--text-muted);
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                margin-bottom: 1rem;
+                padding: 0.25rem 0.75rem;
+                background: var(--tertiary-white);
+                border-radius: 20px;
+            }
+
+            .product-image {
+                width: 80px;
+                height: 80px;
+                object-fit: contain;
+                border-radius: var(--radius);
+                margin: 0 auto 1rem;
+                border: 1px solid var(--border-light);
+                background: var(--primary-white);
+            }
+
+            .no-image {
+                width: 80px;
+                height: 80px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: var(--tertiary-white);
+                border: 1px dashed var(--border-medium);
+                border-radius: var(--radius);
+                color: var(--text-muted);
+                font-size: 0.75rem;
+                margin: 0 auto 1rem;
+            }
+
+            .product-name {
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: var(--text-primary);
+                margin-bottom: 0.75rem;
+                line-height: 1.4;
+                min-height: 2.4em;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .product-price {
+                font-size: 1.125rem;
+                font-weight: 700;
+                color: var(--primary-black);
+            }
+
+            .no-results {
+                text-align: center;
+                color: var(--text-secondary);
+                font-size: 0.875rem;
+                padding: 3rem;
+            }
+
+            .no-results-icon {
+                font-size: 3rem;
+                color: var(--text-muted);
+                margin-bottom: 1rem;
+            }
+
+            /* Responsive Design */
+            @media (max-width: 768px) {
+                .container {
+                    padding: 1rem;
+                }
+
+                .header-content {
+                    padding: 0 1rem;
+                    flex-direction: column;
+                    gap: 1rem;
+                }
+
+                .nav-links {
+                    gap: 1rem;
+                }
+
+                .search-form {
+                    grid-template-columns: 1fr;
+                    gap: 1rem;
+                }
+
+                .search-section,
+                .results-content {
+                    padding: 1.5rem;
+                }
+
+                .product-comparison {
+                    grid-template-columns: 1fr;
+                }
+
+                .product-card:first-child {
+                    border-right: none;
+                    border-bottom: 1px solid var(--border-light);
+                }
+
+                .page-title {
+                    font-size: 1.5rem;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .product-image,
+                .no-image {
+                    width: 60px;
+                    height: 60px;
+                }
+
+                .product-name {
+                    font-size: 0.8rem;
+                }
+
+                .product-price {
+                    font-size: 1rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Main Content -->
+        <div class="container">
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-header">
+                    <div class="search-title">Search Products</div>
+                </div>
+                <form id="searchForm" class="search-form">
+                    <div class="form-group">
+                        <label class="form-label" for="location"
+                            >Location</label
+                        >
+                        <input
+                            type="text"
+                            id="location"
+                            class="form-input"
+                            placeholder="Enter your location"
+                            required
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="product">Product</label>
+                        <input
+                            type="text"
+                            id="product"
+                            class="form-input"
+                            placeholder="What are you looking for?"
+                            required
+                        />
+                    </div>
+                    <button type="submit" class="search-button">
+                        Search Products
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <div class="results-header">
+                    <div class="results-title">Comparison Results</div>
+                    <div class="results-count" id="resultsCount">
+                        Ready to search
+                    </div>
+                </div>
+                <div class="results-content">
+                    <div id="results">
+                        <div class="no-results">
+                            <div class="no-results-icon">🔍</div>
+                            <div>Submit a search to see compared products</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const form = document.getElementById("searchForm");
+            const resultsDiv = document.getElementById("results");
+            const resultsCount = document.getElementById("resultsCount");
+
+            function safe(val, fallback = "") {
+                return val == null ? fallback : String(val);
+            }
+
+            function renderPairs(pairsObj) {
+                const entries = Object.entries(pairsObj || {});
+                if (!entries.length) {
+                    resultsCount.textContent = "No results found";
+                    return `
+                        <div class="no-results">
+                            <div class="no-results-icon">❌</div>
+                            <div>No similar products found. Try a different search term.</div>
+                        </div>
+                    `;
+                }
+
+                resultsCount.textContent = `Found ${entries.length} product comparison${entries.length !== 1 ? "s" : ""}`;
+
+                const rows = entries
+                    .map(([key, value]) => {
+                        const z = value.zepto || {};
+                        const b = value.blinkit || {};
+
+                        return `
+                            <div class="comparison-item">
+                                <div class="comparison-header">
+                                    <div class="comparison-title">${key}</div>
+                                </div>
+
+                                <div class="product-comparison">
+                                    <div class="product-card">
+                                        <div class="platform-badge">Zepto</div>
+                                        ${
+                                            z.image
+                                                ? `<img src="${safe(z.image)}" alt="${safe(z.name)}" class="product-image" />`
+                                                : `<div class="no-image">No Image</div>`
+                                        }
+                                        <div class="product-name">${safe(z.name)}</div>
+                                        <div class="product-price">${safe(z.price)}</div>
+                                        <div class="product-price">${safe(z.quantity)}</div>
+
+                                    </div>
+
+                                    <div class="product-card">
+                                        <div class="platform-badge">Blinkit</div>
+                                        ${
+                                            b.image
+                                                ? `<img src="${safe(b.image)}" alt="${safe(b.name)}" class="product-image" />`
+                                                : `<div class="no-image">No Image</div>`
+                                        }
+                                        <div class="product-name">${safe(b.name)}</div>
+                                        <div class="product-price">${safe(b.price)}</div>
+                                        <div class="product-price">${safe(b.quantity)}</div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    })
+                    .join("");
+
+                return `<div class="comparison-grid">${rows}</div>`;
+            }
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                resultsCount.textContent = "Searching...";
+                resultsDiv.innerHTML = `
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <div>Searching for products...</div>
+                    </div>
+                `;
+
+                const location = document.getElementById("location").value;
+                const product = document.getElementById("product").value;
+
+                try {
+                    const res = await fetch("/search", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ location, product }),
+                    });
+
+                    const data = await res.json();
+                    const html = renderPairs(data.compared || data || {});
+                    resultsDiv.innerHTML = html;
+                } catch (error) {
+                    resultsCount.textContent = "Error occurred";
+                    resultsDiv.innerHTML = `
+                        <div class="no-results">
+                            <div class="no-results-icon">⚠️</div>
+                            <div>Error loading results. Please try again.</div>
+                        </div>
+                    `;
+                }
+            });
+        </script>
+    </body>
+</html>
